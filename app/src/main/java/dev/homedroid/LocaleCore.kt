@@ -7,7 +7,7 @@ import java.util.Locale
  *
  * "system" follows the phone (any Portuguese phone gets Brazilian Portuguese until a
  * pt-PT catalogue exists, Arabic phones get Arabic, Spanish phones of any region get Spanish,
- * and Traditional Chinese phones get zh-TW); the other values pin the app language. [tag] returns the
+ * Traditional Chinese phones get zh-TW, and Korean phones get Korean); the other values pin the app language. [tag] returns the
  * BCP-47 tag to apply, or null when the phone's own locale should be used.
  */
 object LocaleCore {
@@ -18,6 +18,7 @@ object LocaleCore {
     const val TRADITIONAL_CHINESE = "zh-TW"
     const val SPANISH = "es"
     const val RUSSIAN = "ru"
+    const val KOREAN = "ko"
     /**
      * Arabic with Western digits. Arabic locales format numbers as ٠١٢٣ by default, which
      * would turn ports, addresses and links shown by the app into text that can't be typed
@@ -27,7 +28,7 @@ object LocaleCore {
     const val DEFAULT = ENGLISH
 
     /** Values stored in [Config.language], in the order the Settings sheet shows them. */
-    val offered = listOf(SYSTEM, ENGLISH, PORTUGUESE_BRAZIL, ARABIC, TRADITIONAL_CHINESE, SPANISH, RUSSIAN)
+    val offered = listOf(SYSTEM, ENGLISH, PORTUGUESE_BRAZIL, ARABIC, TRADITIONAL_CHINESE, SPANISH, RUSSIAN, KOREAN)
 
     /** Maps stored or hand-typed values to one of [offered]; anything unknown follows the phone. */
     fun normalize(pref: String?): String {
@@ -43,6 +44,8 @@ object LocaleCore {
                 value == "spanish" || value == "español" || value == "espanol" -> SPANISH
             value == "ru" || value.startsWith("ru-") || value.startsWith("ru_") ||
                 value == "русский" -> RUSSIAN
+            value == "ko" || value.startsWith("ko-") || value.startsWith("ko_") ||
+                value == "korean" || value == "한국어" || value == "한글" -> KOREAN
             value == "zh" || value == "zh-tw" || value.startsWith("zh-tw-") ||
                 value == "zh_tw" || value.startsWith("zh_tw_") ||
                 value == "zh-hant" || value.startsWith("zh-hant-") || value.startsWith("zh-hant_") ||
@@ -60,6 +63,7 @@ object LocaleCore {
         TRADITIONAL_CHINESE -> TRADITIONAL_CHINESE
         SPANISH -> "es"
         RUSSIAN -> "ru"
+        KOREAN -> "ko"
         else -> null
     }
 
@@ -70,7 +74,7 @@ object LocaleCore {
     fun supported(tag: String?): Boolean {
         val language = tag?.substringBefore('-')?.lowercase(Locale.ROOT) ?: return false
         return language == "en" || language == "pt" || language == "ar" || language == "es" ||
-            language == "ru" ||
+            language == "ru" || language == "ko" ||
             (language == "zh" && isTraditionalChinese(Locale.forLanguageTag(tag)))
     }
 
@@ -86,6 +90,7 @@ object LocaleCore {
             "ar" -> ARABIC
             "es" -> SPANISH
             "ru" -> RUSSIAN
+            "ko" -> KOREAN
             "zh" -> if (isTraditionalChinese(system)) TRADITIONAL_CHINESE else ENGLISH
             else -> ENGLISH
         }

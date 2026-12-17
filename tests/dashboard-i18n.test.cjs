@@ -25,7 +25,7 @@ const tags = s => (String(s).match(/<\/?[a-z0-9]+>/g) || []).sort().join(',');
 const cells = cell => typeof cell === 'string' ? [cell] : Object.values(cell);
 
 test('every catalogue row has one cell per locale, with the same placeholders and markup', () => {
-  assert.deepEqual([...base.DASH_LOCALES], ['pt-BR', 'ar', 'ru']);
+  assert.deepEqual([...base.DASH_LOCALES], ['pt-BR', 'ar', 'ru', 'ko']);
   assert.ok(base.DASH_ROWS.length > 800, 'the catalogue is populated');
   const seen = new Set();
   for (const row of base.DASH_ROWS) {
@@ -46,7 +46,7 @@ test('every catalogue row has one cell per locale, with the same placeholders an
 test('the dashboard language follows the saved choice or the browser, and unknown languages stay English', () => {
   const pick = (l, saved) => base.dashLocale(l, saved === undefined ? null : saved);
   assert.equal(pick('pt-BR'), 'pt-BR'); assert.equal(pick('pt-PT'), 'pt-BR');
-  assert.equal(pick('ar-EG'), 'ar'); assert.equal(pick('ru-RU'), 'ru');
+  assert.equal(pick('ar-EG'), 'ar'); assert.equal(pick('ru-RU'), 'ru'); assert.equal(pick('ko-KR'), 'ko');
   assert.equal(pick('en-US'), 'en'); assert.equal(pick('fr'), 'en');
   // No Spanish or Traditional Chinese catalogue yet: they fall back to English instead of a partial page.
   assert.equal(pick('es-MX'), 'en'); assert.equal(pick('zh-TW'), 'en'); assert.equal(pick('zh-CN'), 'en');
@@ -59,6 +59,8 @@ test('t() translates, fills placeholders, falls back to English and picks plural
   assert.equal(load('pt-BR').t('Save'), 'Salvar');
   assert.equal(load('pt-BR').t('Delete %1?', 'a.txt'), 'Excluir a.txt?');
   assert.equal(load('ru').t('Delete %1?', 'a.txt'), 'Удалить a.txt?');
+  assert.equal(load('ko').t('Save'), '저장');
+  assert.equal(load('ko').t('Delete %1?', 'a.txt'), 'a.txt을(를) 삭제할까요?');
   assert.equal(load('ar').t('Settings'), 'الإعدادات');
   assert.equal(load('ru').t('A phrase nobody translated %1', 3), 'A phrase nobody translated 3');
   const ru = load('ru');
@@ -69,9 +71,10 @@ test('t() translates, fills placeholders, falls back to English and picks plural
 });
 
 test('Arabic switches the page to right to left, others stay left to right', () => {
-  const ar = load('ar'), ru = load('ru'), en = load('en');
+  const ar = load('ar'), ru = load('ru'), ko = load('ko'), en = load('en');
   assert.equal(ar.documentElement.dir, 'rtl'); assert.equal(ar.documentElement.lang, 'ar');
   assert.equal(ru.documentElement.dir, 'ltr'); assert.equal(ru.documentElement.lang, 'ru');
+  assert.equal(ko.documentElement.dir, 'ltr'); assert.equal(ko.documentElement.lang, 'ko');
   assert.equal(en.documentElement.lang, 'en'); assert.equal(en.observed.length, 0);
   assert.equal(ar.observed.length, 1, 'the translator watches the page');
 });

@@ -80,7 +80,7 @@ must be internationalizable from its first change.** Do not add visible copy as 
 to translate it later.
 
 - Android: add every visible string to the English base resources and the matching resource file
-  under each supported locale (currently `values-pt-rBR/`) in the same change. This includes
+  under each supported locale (`values-pt-rBR/`, `values-ar/`, `values-zh-rTW/`, `values-es/`, `values-ru/`, `values-ko/`) in the same change. This includes
   `strings.xml`, widget/manifest labels, descriptions and accessibility text; use `getString(R.string.key)`
   or `resources.getQuantityString(...)` at call sites. English is the source catalogue and fallback;
   a fresh app defaults to English, and PT-BR remains selectable.

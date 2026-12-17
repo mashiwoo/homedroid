@@ -13,7 +13,7 @@
 ![Android 8+](https://img.shields.io/badge/Android-8%2B-3ddc84)
 ![No root](https://img.shields.io/badge/root-not%20needed-00e5ff)
 
-**[English](README.md) | [العربية](README.ar.md) | [繁體中文（台灣）](README.zh-TW.md)**
+**[English](README.md) | [한국어](README.ko.md) | [العربية](README.ar.md) | [繁體中文（台灣）](README.zh-TW.md)**
 
 **[Website](https://homedroid.seltiv.com/) · [Video guides](https://homedroid.seltiv.com/guides/) · [Download 1.3.0](https://github.com/sudiptacmd/homedroid/releases/tag/v1.3.0) · [Desktop companion](#homedroid-desktop) · [Send feedback](https://github.com/sudiptacmd/homedroid/issues/new/choose)**
 
@@ -333,14 +333,14 @@ black themes. An idle Overview can become a dim, drifting clock. App lock protec
 interface with a PIN or biometrics.
 
 **Languages.** The phone app starts in English. Its Overview, Settings, shared chrome and app-lock
-screens are also available in Brazilian Portuguese, Arabic, Traditional Chinese (Taiwan), Spanish
-and Russian.
+screens are also available in Brazilian Portuguese, Arabic, Traditional Chinese (Taiwan), Spanish,
+Russian and Korean.
 Arabic uses a right-to-left layout. Choose **Settings → Language** to switch languages or follow
-the phone. English is the source catalogue and fallback. Direct Share, module search, selected module dialogs and the
-Battery guard and IR blaster pages, the Settings Diagnostics card and the "Keep logs in memory only" setting follow the browser language in English, Brazilian Portuguese, Arabic and Russian. Most of
-the dashboard, app library, widget content and in-app help remain in English. The website has
-English, Brazilian Portuguese and Russian routes; the [Traditional Chinese README](README.zh-TW.md) covers
-the shipped phone-app translation and its current limits.
+the phone. English is the source catalogue and fallback. The web dashboard’s general catalogue and Direct Share follow the browser in English, Brazilian Portuguese, Arabic, Russian and Korean. Module search, selected module dialogs and the
+Battery guard and IR blaster pages, the Settings Diagnostics card and the "Keep logs in memory only" setting follow the browser language in English, Brazilian Portuguese, Arabic and Russian. Some
+dashboard feature pages, the app library, widget content and in-app help remain in English. The website has
+English, Brazilian Portuguese and Russian routes; the [Korean README](README.ko.md) and the [Traditional Chinese README](README.zh-TW.md) cover
+the shipped phone-app translations and their current limits.
 The website homepage, FAQ, and community gallery are available in English and
 Brazilian Portuguese and Russian through the language selector.
 Coverage and the translation rules are in [docs/i18n.md](docs/i18n.md).
